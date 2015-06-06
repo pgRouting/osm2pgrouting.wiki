@@ -8,3 +8,5 @@ Possible values: (all in lower case)
 
 * motorway
 * trunk
+
+(not finished)
