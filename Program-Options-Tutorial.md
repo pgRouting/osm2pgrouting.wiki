@@ -7,7 +7,8 @@
 		iii. required or not
 		iv. default_value 
 		v. description.
-	* c. for ex ```("clean",po::value<bool>(&clean)->default_value(false),"drop previously created tables (default: false)") ;```
+	* c. for ex :
+		 ```("clean",po::value<bool>(&clean)->default_value(false),"drop previously created tables (default: false)") ;```
 3. Object of class ```variable_map``` which stores options vs value.
 4. ```Store``` function stores the options from starndard input into the ```vm``` object
 5. Use the map top actually use the options.
@@ -55,4 +56,5 @@
 	```
 11. Value are used as follows:
 	```file =  vm["file"].as<string>();```
+
 
