@@ -41,12 +41,12 @@
 	* ```config``` - Only config file.
 	* ```hidden``` -both but hidden
 
-	8.1 add ```composing``` method to merge several values in an option:		
+	8.1 add ```composing``` method to merge several values in an option :		
 	``` 
 		po::value< vector< string>>()->composing(),"..."); 
 	```
 9. For parsing config file, additionally call parse_config_file and call store again.
-10. use ```count``` function to check whether any options have any associated value or not:		
+10. use ```count``` function to check whether any options have any associated value or not :		
 	```
 		if (vm.count("help")) {		
 		    cout << od_desc << "\n";		
@@ -55,3 +55,4 @@
 	```
 11. Value are used as follows:
 	```file =  vm["file"].as<string>();```
+
