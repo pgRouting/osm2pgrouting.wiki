@@ -1,8 +1,8 @@
 # OSM tags
 
-## Highway
+## Track Types
 Can be seen in more detail here:
-http://wiki.openstreetmap.org/wiki/Map_Features#Highway
+http://wiki.openstreetmap.org/wiki/Map_Features
 
 Possible values: (all in lower case)
 ###Roads
