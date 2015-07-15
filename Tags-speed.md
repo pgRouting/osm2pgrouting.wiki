@@ -42,3 +42,21 @@
 |               |  paving_stones  |   10  |  80 |         |
 |               |      metal      |       |  60 |         |
 |               |      bricks     |       |  60 |         |
+|         |    grass    |   6   |  40 |         |
+|         |     wood    |       |  40 |         |
+|         |     sett    |       |  40 |         |
+|         | grass_paver |       |  40 |         |
+|         |    gravel   |   6   |  40 | Ws*0.75 |
+|         |   unpaved   |   6   |  40 |         |
+|         |    ground   |   6   |  40 |         |
+|         |     dirt    |   6   |  40 |         |
+|         | pebblestone |   6   |  40 | Ws*0.75 |
+|         |    tartan   |       |  40 |         |
+|         | cobblestone |   6   |  30 |         |
+|         |     clay    |       |  30 |         |
+|         |    earth    |   6   |  20 |         |
+|         |    stone    |       |  20 |         |
+|         |         rocky         |       |  20 |         |
+|         |          sand         |   6   |  20 | Ws*0.75 |
+|         |          mud          |   6   |  10 | Ws*0.75 |
+|         | cobblestone:flattened |   10  |     |         |
