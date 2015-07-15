@@ -1,3 +1,12 @@
+Q. How many types of profiles are possible?
+A. 3 types: 
+* Cycle
+* Car
+* Foot
+
+Below is the table for speed for various features for different profiles. All speeds are in kmph.
+
+
 | Feature |   Sub Feature  | Cycle |    Car   | Foot |
 |:-------:|:--------------:|:-----:|:--------:|:----:|
 |  Speed  |  Default Speed |   15  |          |      |
