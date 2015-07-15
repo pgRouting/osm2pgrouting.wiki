@@ -28,35 +28,76 @@
 |         |    default    |       |  10 |  ws  |
 |         |     steps     |       |     |  ws  |
 |         |   pedestrian  |       |     |  ws  |
-|               |     footway     |       |     |    ws   |
-|               |       pier      |       |     |    ws   |
-|               |                 |       |     |         |
-| Surface speed |     asphalt     |   ds  | nil |         |
-|               |     concrete    |       | nil |         |
-|               | concrete:plates |       | nil |         |
-|               |  concrete:lanes |       | nil |         |
-|               |      paved      |       | nil |         |
-|               |      cement     |       |  80 |         |
-|               |    compacted    |   10  |  80 |         |
-|               |   fine_gravel   |   6   |  80 | Ws*0.75 |
-|               |  paving_stones  |   10  |  80 |         |
-|               |      metal      |       |  60 |         |
-|               |      bricks     |       |  60 |         |
-|         |    grass    |   6   |  40 |         |
-|         |     wood    |       |  40 |         |
-|         |     sett    |       |  40 |         |
-|         | grass_paver |       |  40 |         |
-|         |    gravel   |   6   |  40 | Ws*0.75 |
-|         |   unpaved   |   6   |  40 |         |
-|         |    ground   |   6   |  40 |         |
-|         |     dirt    |   6   |  40 |         |
-|         | pebblestone |   6   |  40 | Ws*0.75 |
-|         |    tartan   |       |  40 |         |
-|         | cobblestone |   6   |  30 |         |
-|         |     clay    |       |  30 |         |
-|         |    earth    |   6   |  20 |         |
-|         |    stone    |       |  20 |         |
-|         |         rocky         |       |  20 |         |
-|         |          sand         |   6   |  20 | Ws*0.75 |
-|         |          mud          |   6   |  10 | Ws*0.75 |
-|         | cobblestone:flattened |   10  |     |         |
+|         |     footway   |       |     |    ws   |
+|         |       pier    |       |     |    ws   |
+|         |               |       |     |         |
+| Surface speed |     asphalt           |   ds  | nil |         |
+|               |     concrete          |       | nil |         |
+|               | concrete:plates       |       | nil |         |
+|               |  concrete:lanes       |       | nil |         |
+|               |      paved            |       | nil |         |
+|               |      cement           |       |  80 |         |
+|               |    compacted          |   10  |  80 |         |
+|               |   fine_gravel         |   6   |  80 | Ws*0.75 |
+|               |  paving_stones        |   10  |  80 |         |
+|               |      metal            |       |  60 |         |
+|               |      bricks           |       |  60 |         |
+|               |    grass              |   6   |  40 |         |
+|               |     wood              |       |  40 |         |
+|               |     sett              |       |  40 |         |
+|               | grass_paver           |       |  40 |         |
+|               |    gravel             |   6   |  40 | Ws*0.75 |
+|               |   unpaved             |   6   |  40 |         |
+|               |    ground             |   6   |  40 |         |
+|               |     dirt              |   6   |  40 |         |
+|               | pebblestone           |   6   |  40 | Ws*0.75 |
+|               |    tartan             |       |  40 |         |
+|               | cobblestone           |   6   |  30 |         |
+|               |     clay              |       |  30 |         |
+|               |    earth              |   6   |  20 |         |
+|               |    stone              |       |  20 |         |
+|               |         rocky         |       |  20 |         |
+|               |          sand         |   6   |  20 | Ws*0.75 |
+|               |          mud          |   6   |  10 | Ws*0.75 |
+|               | cobblestone:flattened |   10  |     |         |
+| pedestrian_speeds |   footway   |   ws  |     |      |
+|                   |  pedestrian |   ws  |     |      |
+|                   |    steps    |   2   |     |      |
+|                   |             |       |     |      |
+|   railway_speeds  |    trains   |   10  |     |      |
+|                   |   railway   |   10  |     |      |
+|                   |    subway   |   10  |     |      |
+|                   |  light_rail |   10  |     |      |
+|                   |   monorail  |   10  |     |      |
+|                   |     tram    |   10  |     |      |
+|                   |             |       |     |      |
+|  platform_speeds  |   platform  |   ws  |     |  ws  |
+|                   |             |       |     |      |
+|   amenity_speeds  |   parking        |   10  |     |  ws  |
+|                   | parking_entrance |   10  |     |  ws  |
+|                     |                  |       |     |      |
+|   man_made_speeds   |       pier       |   ws  |     |  ws  |
+|                     |                  |       |     |      |
+|     route_speeds    |       ferry      |   5   |     |   5  |
+|                     |                  |       |     |      |
+|    bridge_speeds    |      movable     |   5   |     |      |
+|                     |                  |       |     |      |
+| leisure_speeds      |      track       |       |     |  ws  |
+|                     |                  |       |     |      |
+|   tracktype_speed   |      grade1      |       |  60 |      |
+|                     |      grade2      |       |  40 |      |
+|                     |      grade3      |       |  30 |      |
+|                     |      grade4      |       |  25 |      |
+|                     |     grade5       |       |  20 |      |
+|                  |               |       |     |      |
+| Smoothness_speed |  intermediate |       |  80 |      |
+|                  |      bad      |       |  40 |      |
+|                  |    very_bad   |       |  20 |      |
+|                  |    horrible   |       |  10 |      |
+|                  | very_horrible |       |  5  |      |
+|                  |   impassable  |       |  0  |      |
+|                  |               |       |     |      |
+|     Max_speed    |     urban     |       |  50 |      |
+|                  |     rural     |       |  90 |      |
+|                  |     trunk     |       | 110 |      |
+|                  |    motorway   |       | 130 |      |
