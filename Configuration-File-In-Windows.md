@@ -1,0 +1,1 @@
+# Notes on the location of the configuration files on Windows
