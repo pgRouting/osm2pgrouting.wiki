@@ -2,7 +2,8 @@
 
 ## Get help
 
-osm2pgrouting --help
+<pre>
+$ osm2pgrouting --help
 
 Execution starts at: Fri Mar 18 09:33:54 2016
 
@@ -34,7 +35,7 @@ Database options:
   -h [ --host ] arg (=localhost) Host of your postgresql database.
   -p [ --db_port ] arg (=5432)   db_port of your database.
   --passwd arg                   Password for database access.
-
+</pre>
 
 
 
