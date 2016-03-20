@@ -1,6 +1,6 @@
 # Welcome to the osm2pgrouting wiki!
 
-[[V2.1 documnetation]]
+[[V2.1 documentation]]
 
 
 
