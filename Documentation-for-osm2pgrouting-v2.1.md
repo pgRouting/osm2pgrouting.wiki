@@ -376,7 +376,11 @@ User CPU time: -> 0.542412 seconds
 #########################
 ```
 
-## Main contributors in alphabetical order:
+## Current Version Main contributors in alphabetical order:
+Regina Obe, Sarthak Agarwal, Virginia Vergara
 
-Daniel Wendt, Regina Obe,  Sarthak Agarwal, Virginia Vergara
+## History of Contributors
+Anton Patrushev, Daniel Kastl, Daniel Wendt, Jordan Anderson,J Kishore Kumar
+
+
 
