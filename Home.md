@@ -4,7 +4,7 @@ osm2pgrouting is a tool for processing OSM data files (.osm), creating the appro
 
 
 
-[[Documentation-for-osm2pgrouting-v2.1]]
+[[Documentation for osm2pgrouting v2.1]]
 
 
 Other information
