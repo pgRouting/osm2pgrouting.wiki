@@ -1,3 +1,3 @@
 [[home]]
 
-[[V2.1-documentation]]
+[[Documentation-for-osm2pgrouting-v2.1]]
