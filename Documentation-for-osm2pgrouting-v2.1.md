@@ -14,7 +14,7 @@
 * `<prefix>ways<suffix>`
   The following shows when there are no prefix-suffix
 
-  ```
+  ```sql
   CREATE TABLE ways
   (
     gid bigserial NOT NULL,
@@ -48,7 +48,7 @@
 * `<prefix>ways<suffix>_vertices_pgr`
   The following shows when there are no prefix-suffix
 
-  ```
+  ```sql
   CREATE TABLE ways_vertices_pgr (
     id bigserial NOT NULL,
     osm_id bigint,
@@ -68,7 +68,7 @@
 
 This queries are executed after executing osm2pgrouting (see bellow)
 
-```
+```sql
 SELECT * FROM osm_way_types ;
  type_id |   name    
 ---------+-----------
@@ -79,7 +79,7 @@ SELECT * FROM osm_way_types ;
 (4 rows)
 ```
 
-```
+```sql
 SELECT * FROM osm_way_classes;
  class_id | type_id |       name        | priority | default_maxspeed 
 ----------+---------+-------------------+----------+------------------
@@ -90,7 +90,7 @@ SELECT * FROM osm_way_classes;
 ...
 ```
 
-```
+```sql
 SELECT * FROM osm_way_tags;
  class_id | way_id 
 ----------+--------
@@ -115,7 +115,6 @@ BBOX="-122.8,45.5, -122.65,45.6"
 wget --progress=dot:mega -O "workshopNW.osm" "http://www.overpass-api.de/api/xapi?*[bbox=${BBOX}][@meta]"
 BBOX="-122.8,45.4, -122.65,45.5"
 wget --progress=dot:mega -O "workshopSW.osm" "http://www.overpass-api.de/api/xapi?*[bbox=${BBOX}][@meta]"
-
 BBOX="-122.65,45.4, -122.6,45.45"
 wget --progress=dot:mega -O "workshopSmall.osm" "http://www.overpass-api.de/api/xapi?*[bbox=${BBOX}][@meta]"
 ```
