@@ -1,84 +1,75 @@
-# Documentation for osm2pgrouting V2.1
+## Limitations
 
-## Introduction
+* Can't process "large" files, continents, big countries, or very large states.
+* Undefined behaviour when: The tables already exist but not all the columns that are needed
+  * Use `--clean` to drop old tables
+* PostGIS must be installed on the database, otherwise the following error will appear.
 
+  ```
+  ERROR: postGIS not found
+  ```
 
-### Contributors in alphabetical order:
-
-Daniel Wendt, Regina Obe,  Sarthak Agarwal, Virginia Vergara
-
-### Limitations
-
- - Can't process "large" files, continents, big countries, or very large states.
- - Undefined behaviour when: The tables already exist but not all the columns that are needed
-   - Use `--clean` to drop old tables
- - postGIS must be installed on the database, otherwise the following error will appear.
-<pre>
-ERROR: postGIS not found
-<pre>
-
-### Tables structure:
-
+## Table structure
 
 * `<prefix>ways<suffix>`
-
   The following shows when there are no prefix-suffix
-<pre>
-CREATE TABLE ways
-(
-  gid bigserial NOT NULL,
-  class_id integer NOT NULL,
-  length double precision,
-  length_m double precision,
-  name text,
-  source bigint,
-  target bigint,
-  x1 double precision,
-  y1 double precision,
-  x2 double precision,
-  y2 double precision,
-  cost double precision,
-  reverse_cost double precision,
-  cost_s double precision,
-  reverse_cost_s double precision,
-  rule text,
-  one_way integer,
-  maxspeed_forward integer,
-  maxspeed_backward integer,
-  osm_id bigint,
-  source_osm bigint,
-  target_osm bigint,
-  priority double precision DEFAULT 1,
-  the_geom geometry(LineString,4326),
-  CONSTRAINT ways_pkey PRIMARY KEY (gid)
-)
-</pre>
+
+  ```
+  CREATE TABLE ways
+  (
+    gid bigserial NOT NULL,
+    class_id integer NOT NULL,
+    length double precision,
+    length_m double precision,
+    name text,
+    source bigint,
+    target bigint,
+    x1 double precision,
+    y1 double precision,
+    x2 double precision,
+    y2 double precision,
+    cost double precision,
+    reverse_cost double precision,
+    cost_s double precision,
+    reverse_cost_s double precision,
+    rule text,
+    one_way integer,
+    maxspeed_forward integer,
+    maxspeed_backward integer,
+    osm_id bigint,
+    source_osm bigint,
+    target_osm bigint,
+    priority double precision DEFAULT 1,
+    the_geom geometry(LineString,4326),
+    CONSTRAINT ways_pkey PRIMARY KEY (gid)
+  )
+  ```
 
 * `<prefix>ways<suffix>_vertices_pgr`
-
   The following shows when there are no prefix-suffix
-<pre>
-CREATE TABLE ways_vertices_pgr (
-  id bigserial NOT NULL,
-  osm_id bigint,
-  cnt integer,
-  chk integer,
-  ein integer,
-  eout integer,
-  lon numeric(11,8),
-  lat numeric(11,8),
-  the_geom geometry(Point,4326),
-  CONSTRAINT ways_vertices_pgr_pkey PRIMARY KEY (id),
-  CONSTRAINT vertex_id UNIQUE (osm_id)
-)
-</pre>
 
-### Auxiliary tables
+  ```
+  CREATE TABLE ways_vertices_pgr (
+    id bigserial NOT NULL,
+    osm_id bigint,
+    cnt integer,
+    chk integer,
+    ein integer,
+    eout integer,
+    lon numeric(11,8),
+    lat numeric(11,8),
+    the_geom geometry(Point,4326),
+    CONSTRAINT ways_vertices_pgr_pkey PRIMARY KEY (id),
+    CONSTRAINT vertex_id UNIQUE (osm_id)
+  )
+  ```
+
+## Auxiliary tables
 
 This queries are executed after executing osm2pgrouting (see bellow)
 
-<pre>
-select * from osm_way_types ;
+```
+SELECT * FROM osm_way_types ;
  type_id |   name    
 ---------+-----------
        2 | cycleway
@@ -86,10 +77,10 @@ select * from osm_way_types ;
        4 | junction
        3 | tracktype
 (4 rows)
-</pre>
+```
 
-<pre>
-select * from osm_way_classes;
+```
+SELECT * FROM osm_way_classes;
  class_id | type_id |       name        | priority | default_maxspeed 
 ----------+---------+-------------------+----------+------------------
       201 |       2 | lane              |        1 |               50
@@ -97,25 +88,23 @@ select * from osm_way_classes;
       203 |       2 | opposite_lane     |        1 |               50
       202 |       2 | track             |        1 |               50
 ...
-</pre>
+```
 
-<pre>
-select * from osm_way_tags;
+```
+SELECT * FROM osm_way_tags;
  class_id | way_id 
 ----------+--------
       101 |   9751
       101 |   9753
       101 |   9768
 ...
-</pre>
+```
 
+## Data
 
+The following sample data used in this documentation:
 
-
-### Data
-Data used in this documentation:
-
-<pre>
+```
 BBOX="-122.8,45.4,-122.5,45.6"
 wget --progress=dot:mega -O "workshop.osm" "http://www.overpass-api.de/api/xapi?*[bbox=${BBOX}][@meta]"
 BBOX="-122.65,45.5, -122.5,45.6"
@@ -129,20 +118,20 @@ wget --progress=dot:mega -O "workshopSW.osm" "http://www.overpass-api.de/api/xap
 
 BBOX="-122.65,45.4, -122.6,45.45"
 wget --progress=dot:mega -O "workshopSmall.osm" "http://www.overpass-api.de/api/xapi?*[bbox=${BBOX}][@meta]"
-</pre>
+```
 
 ## Flags
 
 ### Get Version
 
-<pre>
+```
 $ osm2pgrouting -v
 This is osm2pgrouting Version 2.1 beta
-</pre>
+```
 
 ### Get help
 
-<pre>
+```
 $ osm2pgrouting --help
 Allowed options:
 
@@ -172,31 +161,32 @@ Database options:
   -h [ --host ] arg (=localhost)    Host of your postgresql database.
   -p [ --port ] arg (=5432)         db_port of your database.
   -W [ --password ] arg             Password for database access.
-</pre>
+```
 
-
-## Sample Executions
+## Sample Commands
 
 ### From a clean database
 
-1. create the database and add postGIS
-<pre>
-createdb workshop
-psql workshop
-# CREATE EXTENSION postGIS;
-</pre>
+1. Create the database and add postGIS
+
+  ```
+  createdb workshop
+  psql workshop
+  # CREATE EXTENSION postGIS;
+  ```
 
 2. Process an osm file (NE)
-<pre>
-osm2pgrouting osm2pgrouting \
-   -f workshopNE.osm \
-   --dbname workshop \
-   -U foo -W bar
-</pre>
+
+  ```
+  osm2pgrouting osm2pgrouting \
+     -f workshopNE.osm \
+     --dbname workshop \
+     -U foo -W bar
+  ```
 
 3. Output of the process
 
-<pre>
+```
 Execution starts at: Sun Mar 20 11:48:32 2016
 
 ***************************************************
@@ -251,21 +241,22 @@ Execution ended at:   Sun Mar 20 11:48:39 2016
 Elapsed time: 7.917 Seconds.
 User CPU time: -> 3.85067 seconds
 #########################
-</pre>
+```
 
-### From a database that already has information
+### From a database that already contains data
 
 1. Process an osm file (SE)
-<pre>
-osm2pgrouting osm2pgrouting \
-   -f workshopSE.osm \
-   --dbname workshop \
-   -U foo -W bar
-</pre>
+
+  ```
+  osm2pgrouting osm2pgrouting \
+     -f workshopSE.osm \
+     --dbname workshop \
+     -U foo -W bar
+  ```
 
 2. Output of the process
 
-<pre>
+```
 Execution starts at: Sun Mar 20 11:59:07 2016
 
 ***************************************************
@@ -320,11 +311,11 @@ Execution ended at:   Sun Mar 20 11:59:13 2016
 Elapsed time: 6.6 Seconds.
 User CPU time: -> 3.12618 seconds
 #########################
-</pre>
+```
 
 ### Using the clean flag
 
-<pre>
+```
 osm2pgrouting osm2pgrouting \
   -f workshopSmall.osm \
   --dbname workshop \
@@ -384,4 +375,9 @@ Execution ended at:   Sun Mar 20 12:10:49 2016
 Elapsed time: 1.742 Seconds.
 User CPU time: -> 0.542412 seconds
 #########################
-</pre>
+```
+
+## Main contributors in alphabetical order:
+
+Daniel Wendt, Regina Obe,  Sarthak Agarwal, Virginia Vergara
+
