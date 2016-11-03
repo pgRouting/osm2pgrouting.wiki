@@ -3,6 +3,12 @@ Index of this page:
 * [What's new](#whats-new)
 * [Limitations](#limitations)
 * [Command](#command)
+  * [Version](#version)
+  * [Help](#help)
+  * [Sample Use](#sample-use)
+    * [To a clean database](#to-a-clean-database)
+    * [To a database that already contains data](#to-a-database-that-already-contains-data)
+    * [Using the clean flag](#using-the-clean-flag)
 * [Table structure](#table_structure)
 * [Data used on this documentation](#data)
 * [Contributors](#contributors)
@@ -28,9 +34,7 @@ Index of this page:
 
 ## Command
 
-* [Version](#version)
-* [Help](#help)
-* [Sample Use](#sample-use)
+
 
 ### Version
 
@@ -73,10 +77,6 @@ Database options:
 ```
 
 ## Sample Use
-
-* [To a clean database](#to-a-clean-database)
-* [To a database that already contains data](#to-a-database-that-already-contains-data)
-* [Using the clean flag](#using-the-clean-flag)
 
 ### To a clean database
 
