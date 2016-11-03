@@ -10,6 +10,7 @@ Index of this page:
 ## What's new
 * mapconfig_for_bicycles.xml
 * progress bar
+* Foreign keys to tables
 * No use of pointers
 
 ## Limitations
@@ -448,8 +449,9 @@ wget --progress=dot:mega -O "workshopSmall.osm" "http://www.overpass-api.de/api/
 Version 2.2 contributors in alphabetical order:
 
 * Adrien Pavie - added mapconfig_for_bycicles.xml 
+* Luís de Sousa - added foreign keys
 * Mark Dimond, - testing
-* Virginia Vergara - eliminate the use of pointers, progress bar
+* Virginia Vergara - eliminate the use of pointers, progress bar, bugs fixing
 
 ## History of Contributors
-Adrien Pavie, Anton Patrushev, Daniel Kastl, Daniel Wendt, Jordan Anderson, J Kishore Kumar, Ko Nagase, Mark Dimond, Regina Obe, Sarthak Agarwal, Virginia Vergara
+Adrien Pavie, Anton Patrushev, Daniel Kastl, Daniel Wendt, Jordan Anderson, J Kishore Kumar, Ko Nagase, Luís de Sousa, Mark Dimond, Regina Obe, Sarthak Agarwal, Virginia Vergara
