@@ -2,6 +2,7 @@ Index of this page:
 
 * [What's new](#whats-new)
 * [Caution](#caution)
+* [Requirements](#requirements)
 * [Command](#command)
   * [Version](#version)
   * [Help](#help)
@@ -26,6 +27,11 @@ Index of this page:
 * Undefined behaviour when: The tables already exist but not all the columns that are needed
   * Use `--clean` to drop old tables (only drops old routing tables)
 
+##Requirements
+
+* Have a Postgis database
+* When using schemas, have the schema already created
+* Permition for modifying the database
 
 ## Command
 
