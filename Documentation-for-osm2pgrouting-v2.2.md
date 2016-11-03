@@ -1,7 +1,7 @@
 Index of this page:
 
 * [What's new](#whats-new)
-* [Limitations](#limitations)
+* [Caution](#caution)
 * [Command](#command)
   * [Version](#version)
   * [Help](#help)
@@ -20,7 +20,7 @@ Index of this page:
 * Foreign keys to tables
 * No use of pointers
 
-## Limitations
+## Caution
 
 * Can not process "large" files, continents, big countries, or very large states.
 * Undefined behaviour when: The tables already exist but not all the columns that are needed
