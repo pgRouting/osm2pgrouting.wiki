@@ -25,11 +25,6 @@ Index of this page:
 * Can not process "large" files, continents, big countries, or very large states.
 * Undefined behaviour when: The tables already exist but not all the columns that are needed
   * Use `--clean` to drop old tables (only drops old routing tables)
-* PostGIS must be installed on the database, otherwise the following error will appear.
-
-  ```
-  ERROR: postGIS not found
-  ```
 
 
 ## Command
