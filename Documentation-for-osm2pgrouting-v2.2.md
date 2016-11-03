@@ -1,10 +1,10 @@
 Index of this page:
 
-* [Limitations](#Limitations)
-* [Command](#Command)
-* [Table structure](#Table_structure)
-* [Data used on this documentation](#Data)
-* [Contributors](#Contributors)
+* [Limitations](#limitations)
+* [Command](#command)
+* [Table structure](#table_structure)
+* [Data used on this documentation](#data)
+* [Contributors](#contributors)
 
 
 ## Limitations
@@ -21,8 +21,8 @@ Index of this page:
 
 ## Command
 
-* [Version](#Version)
-* [Help](#Help)
+* [Version](#version)
+* [Help](#help)
 
 ### Version
 
@@ -66,8 +66,8 @@ Database options:
 
 ## Sample Commands
 
-* [To a clean database](#To-a-clean-database)
-* [To a database that already contains data](#To-a-database-that-already-contains-data)
+* [To a clean database](#to-a-clean-database)
+* [To a database that already contains data](#to-a-database-that-already-contains-data)
 
 ### To a clean database
 
