@@ -7,6 +7,11 @@ Index of this page:
 * [Contributors](#contributors)
 
 
+## What's new
+* mapconfig_for_bicycles.xml
+* progress bar
+* No use of pointers
+
 ## Limitations
 
 * Can not process "large" files, continents, big countries, or very large states.
@@ -444,7 +449,7 @@ Version 2.2 contributors in alphabetical order:
 
 * Adrien Pavie - added mapconfig_for_bycicles.xml 
 * Mark Dimond, - testing
-* Virginia Vergara - eliminate the use of pointers
+* Virginia Vergara - eliminate the use of pointers, progress bar
 
 ## History of Contributors
 Adrien Pavie, Anton Patrushev, Daniel Kastl, Daniel Wendt, Jordan Anderson, J Kishore Kumar, Ko Nagase, Mark Dimond, Regina Obe, Sarthak Agarwal, Virginia Vergara
