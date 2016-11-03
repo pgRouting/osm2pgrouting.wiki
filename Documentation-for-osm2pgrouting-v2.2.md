@@ -337,65 +337,127 @@ User CPU time: -> 1.56543 seconds
 
 ## Table structure
 
-* `<prefix>ways<suffix>`
-  The following shows when there are no prefix-suffix
 
-  ```sql
-  CREATE TABLE ways
-  (
-    gid bigserial NOT NULL,
-    class_id integer NOT NULL,
-    length double precision,
-    length_m double precision,
-    name text,
-    source bigint,
-    target bigint,
-    x1 double precision,
-    y1 double precision,
-    x2 double precision,
-    y2 double precision,
-    cost double precision,
-    reverse_cost double precision,
-    cost_s double precision,
-    reverse_cost_s double precision,
-    rule text,
-    one_way integer,
-    maxspeed_forward integer,
-    maxspeed_backward integer,
-    osm_id bigint,
-    source_osm bigint,
-    target_osm bigint,
-    priority double precision DEFAULT 1,
-    the_geom geometry(LineString,4326),
-    CONSTRAINT ways_pkey PRIMARY KEY (gid)
-  )
+```
+createdb tablestructure
+psql -c "CREATE EXTENSION postgis" --dbname tablestructure 
+psql -c "CREATE SCHEMA the_schema" --dbname tablestructure
+osm2pgrouting -f workshopSmall.osm
+    --prefix pre_
+    --suffix _suf
+    --schema the_schema
+    --addnodes
+    -U foo -W bar 
+     --dbname tablestructure
+```
+
+In the example:
+- the prefix has an underscore at the end. "pre_"
+- the suffix has an underscore at the beginning. "_suf"
+
+```
+psql tablestructure
+\dt+ the_schema.*
+                                 List of relations
+   Schema   |           Name            | Type  | Owner |    Size    | Description 
+------------+---------------------------+-------+-------+------------+-------------
+ the_schema | osm_nodes                 | table | foo   | 9040 kB    | 
+ the_schema | osm_relations             | table | foo   | 8192 bytes | 
+ the_schema | osm_way_classes           | table | foo   | 16 kB      | 
+ the_schema | osm_way_types             | table | foo   | 16 kB      | 
+ the_schema | pre_relations_ways_suf    | table | foo   | 0 bytes    | 
+ the_schema | pre_ways_suf              | table | foo   | 1192 kB    | 
+ the_schema | pre_ways_suf_vertices_pgr | table | foo   | 336 kB     | 
+(7 rows)
+```
+
+- all tables are created on the same schema
+- 7 tables are created and the prefix and suffix is used in the routing tables
+
+
+
+In the following outputs, the "| Storage  | Stats target | Description"  are eliminated manually for readability.
+
+the ways table
+--------------
+
+  ```
+\dS+ the_schema.pre_ways_suf
+                                                                Table "the_schema.pre_ways_suf"
+       Column       |           Type            |                               Modifiers
+-------------------+---------------------------+-----------------------------------------------------------------------
+ gid               | bigint                    | not null default nextval('the_schema.pre_ways_suf_gid_seq'::regclass) 
+ class_id          | integer                   | not null
+ length            | double precision          |
+ length_m          | double precision          |
+ name              | text                      |
+ source            | bigint                    |
+ target            | bigint                    |
+ x1                | double precision          |
+ y1                | double precision          | 
+ x2                | double precision          |
+ y2                | double precision          | 
+ cost              | double precision          |      
+ reverse_cost      | double precision          |     
+ cost_s            | double precision          | 
+ reverse_cost_s    | double precision          |   
+ rule              | text                      | 
+ one_way           | integer                   |   
+ maxspeed_forward  | integer                   |
+ maxspeed_backward | integer                   |  
+ osm_id            | bigint                    |        
+ source_osm        | bigint                    | 
+ target_osm        | bigint                    | 
+ priority          | double precision          | default 1
+ the_geom          | geometry(LineString,4326) | 
+Indexes:
+    "pre_ways_suf_pkey" PRIMARY KEY, btree (gid)
+    "pre_ways_suf_gdx" gist (the_geom)
+    "pre_ways_suf_source_idx" btree (source)
+    "pre_ways_suf_source_osm_idx" btree (source_osm)
+    "pre_ways_suf_target_idx" btree (target)
+    "pre_ways_suf_target_osm_idx" btree (target_osm)
+Foreign-key constraints:
+    "pre_ways_suf_class_id_fkey" FOREIGN KEY (class_id) REFERENCES the_schema.osm_way_classes(class_id)
+    "pre_ways_suf_source_fkey" FOREIGN KEY (source) REFERENCES the_schema.pre_ways_suf_vertices_pgr(id)
+    "pre_ways_suf_target_fkey" FOREIGN KEY (target) REFERENCES the_schema.pre_ways_suf_vertices_pgr(id)
   ```
 
-* `<prefix>ways<suffix>_vertices_pgr`
-  The following shows when there are no prefix-suffix
+the vertices table
+--------------
 
-  ```sql
-  CREATE TABLE ways_vertices_pgr (
-    id bigserial NOT NULL,
-    osm_id bigint,
-    cnt integer,
-    chk integer,
-    ein integer,
-    eout integer,
-    lon numeric(11,8),
-    lat numeric(11,8),
-    the_geom geometry(Point,4326),
-    CONSTRAINT ways_vertices_pgr_pkey PRIMARY KEY (id),
-    CONSTRAINT vertex_id UNIQUE (osm_id)
-  )
-  ```
+```
+\dS+ the_schema.pre_ways_suf_vertices_pgr
+                                                        Table "the_schema.pre_ways_suf_vertices_pgr"
+  Column  |         Type         |                                     Modifiers
+----------+----------------------+-----------------------------------------------------------------------------------+
+ id       | bigint               | not null default nextval('the_schema.pre_ways_suf_vertices_pgr_id_seq'::regclass)
+ osm_id   | bigint               |
+ cnt      | integer              |
+ chk      | integer              |
+ ein      | integer              |
+ eout     | integer              |
+ lon      | numeric(11,8)        |
+ lat      | numeric(11,8)        |
+ the_geom | geometry(Point,4326) |
+Indexes:
+    "pre_ways_suf_vertices_pgr_pkey" PRIMARY KEY, btree (id)
+    "vertex_id" UNIQUE CONSTRAINT, btree (osm_id)
+    "pre_ways_suf_vertices_pgr_gdx" gist (the_geom)
+    "pre_ways_suf_vertices_pgr_osm_id_idx" btree (osm_id)
+Referenced by:
+    TABLE "the_schema.pre_ways_suf" CONSTRAINT "pre_ways_suf_source_fkey" FOREIGN KEY (source) REFERENCES the_schema.pre_ways_suf_vertices_pgr(id)
+    TABLE "the_schema.pre_ways_suf" CONSTRAINT "pre_ways_suf_target_fkey" FOREIGN KEY (target) REFERENCES the_schema.pre_ways_suf_vertices_pgr(id)  ```
 
 ## Auxiliary tables
 
-This queries are executed after executing osm2pgrouting (see bellow)
+They are mainly related to the configuration
+
+the_schema.osm_way_types
+-------------------------
 
 ```sql
-SELECT * FROM osm_way_types ;
+SELECT * FROM the_schema.osm_way_types ;
  type_id |   name    
 ---------+-----------
        2 | cycleway
@@ -405,25 +467,44 @@ SELECT * FROM osm_way_types ;
 (4 rows)
 ```
 
+the_schema.osm_way_classes
+-----------------------------
+
 ```sql
-SELECT * FROM osm_way_classes;
+SELECT * FROM the_schema.osm_way_classes;
  class_id | type_id |       name        | priority | default_maxspeed 
 ----------+---------+-------------------+----------+------------------
-      201 |       2 | lane              |        1 |               50
-      204 |       2 | opposite          |        1 |               50
-      203 |       2 | opposite_lane     |        1 |               50
-      202 |       2 | track             |        1 |               50
+      201 |       2 | lane              |        0 |               50
+      204 |       2 | opposite          |        0 |               50
+      203 |       2 | opposite_lane     |        0 |               50
+      202 |       2 | track             |        0 |               50
+      120 |       1 | bridleway         |        0 |               50
 ...
 ```
 
-```sql
-SELECT * FROM osm_way_tags;
- class_id | way_id 
-----------+--------
-      101 |   9751
-      101 |   9753
-      101 |   9768
-...
+the_schema.osm_relations
+-------------------------
+
+```sql 
+SELECT * FROM the_schema.osm_relations;
+ relation_id | type_id | class_id | name 
+-------------+---------+----------+------
+(0 rows)
+```
+
+the_schema.osm_nodes
+--------------------
+
+```
+SELECT  node_id, osm_id, lon, lat, numofuse, ST_AsText(the_geom) FROM the_schema.osm_nodes LIMIT 5;
+ node_id |  osm_id  |      lon      |     lat     | numofuse |           st_astext            
+---------+----------+---------------+-------------+----------+--------------------------------
+       1 | 36757745 | -122.62153000 | 45.41327120 |        2 | POINT(-122.62153 45.4132712)
+       2 | 36757748 | -122.62093520 | 45.41285660 |        1 | POINT(-122.6209352 45.4128566)
+       3 | 36757755 | -122.62127960 | 45.41257250 |        1 | POINT(-122.6212796 45.4125725)
+       4 | 36758157 | -122.60811920 | 45.40168840 |        1 | POINT(-122.6081192 45.4016884)
+       5 | 37011329 | -122.61641730 | 45.40751060 |        3 | POINT(-122.6164173 45.4075106)
+(5 rows)
 ```
 
 ## Data
