@@ -32,6 +32,7 @@ Index of this page:
 * Have a Postgis database
 * When using schemas, have the schema already created
 * Permition for modifying the database
+* pgRouting extension can be added in the database, before or after the data import
 
 ## Command
 
