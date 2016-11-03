@@ -1,5 +1,6 @@
 Index of this page:
 
+* [What's new](#whats-new)
 * [Limitations](#limitations)
 * [Command](#command)
 * [Table structure](#table_structure)
@@ -29,6 +30,7 @@ Index of this page:
 
 * [Version](#version)
 * [Help](#help)
+* [Sample Use](#sample-use)
 
 ### Version
 
@@ -37,7 +39,7 @@ $ osm2pgrouting --version
 This is osm2pgrouting Version 2.2
 ```
 
-### Get help
+### Help
 
 ```
 $ osm2pgrouting --help
@@ -70,10 +72,11 @@ Database options:
   -W [ --password ] arg             Password for database access.
 ```
 
-## Sample Commands
+## Sample Use
 
 * [To a clean database](#to-a-clean-database)
 * [To a database that already contains data](#to-a-database-that-already-contains-data)
+* [Using the clean flag](#using-the-clean-flag)
 
 ### To a clean database
 
