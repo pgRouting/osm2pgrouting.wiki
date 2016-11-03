@@ -9,7 +9,7 @@ Index of this page:
     * [To a clean database](#to-a-clean-database)
     * [To a database that already contains data](#to-a-database-that-already-contains-data)
     * [Using the clean flag](#using-the-clean-flag)
-* [Table structure](#table_structure)
+* [Table structure](#table-structure)
 * [Data used on this documentation](#data)
 * [Contributors](#contributors)
 
@@ -33,7 +33,6 @@ Index of this page:
 
 
 ## Command
-
 
 
 ### Version
