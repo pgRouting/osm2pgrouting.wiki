@@ -243,12 +243,19 @@ User CPU time: -> 10.3232 seconds
 
 ### Using the clean flag
 
+1. Process an osm file (workshopSmall)
+
 ```
-osm2pgrouting osm2pgrouting \
+osm2pgrouting \
   -f workshopSmall.osm \
   --dbname workshop \
   -U foo -W bar --clean
-Execution starts at: Sun Mar 20 12:10:47 2016
+```
+
+2. Output of the process
+
+```
+Execution starts at: Thu Nov  3 11:39:02 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
@@ -272,36 +279,49 @@ connection success
 Opening configuration file: /usr/share/osm2pgrouting/mapconfig.xml
     Parsing configuration
 
-Opening data file: workshopSmall.osm
+Opening data file: workshopSmall.osm total lines 319513
     Parsing data
 
-Spliting ways
+[***********************************************|   ] (94%) Total Processed: 303525    Finish Parsing data
+
 
 Dropping tables...
+
 Creating tables...
 Creating 'ways_vertices_pgr': OK
    Adding Geometry: Creating 'ways': OK
    Adding Geometry: Creating 'relations_ways': OK
  Exists: 'osm_nodes': OK
  Exists: 'osm_relations': OK
- Exists: 'osm_way_tags': OK
  Exists: 'osm_way_types': OK
  Exists: 'osm_way_classes': OK
 Adding auxiliary tables to database...
-    Processing 4 way types:  Inserted 0 way types
-    Processing way's classes:  Inserted 0 way's classes
-    Processing way's relations:  Inserted: 6473way's relations
-    Processing way's tags:  Inserted 2812 way's tags
-    Processing 3625 ways:
-Vertices inserted 2886    Ways inserted: 3625
-Creating topology...
+
+Export Types ...
+    Processing 4 way types:      Inserted: 0 in osm_way_types
+
+Export Classes ...
+    Processing way's classes:    Inserted: 0 in osm_way_classes
+
+Export Relations ...
+    Processing 0 relations:     Inserted: 0 in osm_relations
+
+Export RelationsWays ...
+    Processing way's relations:          Inserted: 0 in relations_ways
+
+Export Ways ...
+    Processing 14354 ways:
+[*************************************************| ] (98%)    Ways Processed: 14354        Split Ways generated: 3810  Vertices inserted 3050 Inserted 3810 split ways
+Creating Foreign Keys ...
+Foreign keys for osm_way_classes table created
+Foreign keys for relations_ways table created
+Foreign keys for Ways table created
 #########################
-size of streets: 1914
-size of splitted ways : 3625
-Execution started at: Sun Mar 20 12:10:47 2016
-Execution ended at:   Sun Mar 20 12:10:49 2016
-Elapsed time: 1.742 Seconds.
-User CPU time: -> 0.542412 seconds
+size of streets: 14354
+Execution started at: Thu Nov  3 11:39:02 2016
+Execution ended at:   Thu Nov  3 11:39:05 2016
+Elapsed time: 2.977 Seconds.
+User CPU time: -> 1.56543 seconds
 #########################
 ```
 
