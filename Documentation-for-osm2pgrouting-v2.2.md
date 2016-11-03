@@ -66,8 +66,8 @@ Database options:
 
 ## Sample Commands
 
-[To a clean database](From-a-clean-database)
-[To a database that already contains data](To-a-database-that-already-contains-data)
+* [To a clean database](#To-a-clean-database)
+* [To a database that already contains data](#To-a-database-that-already-contains-data)
 
 ### To a clean database
 
@@ -110,7 +110,7 @@ Don't drop tables
 Don't add nodes
 ***************************************************
 Connecting to the database
-host=localhost user=vicky dbname=workshop port=5432 password=ramoncito
+host=localhost user=foo dbname=workshop port=5432 password=bar
 connection success
 Opening configuration file: /usr/share/osm2pgrouting/mapconfig.xml
     Parsing configuration
@@ -165,7 +165,7 @@ User CPU time: -> 12.0875 seconds
 1. Process an osm file (SE)
 
   ```
-  osm2pgrouting osm2pgrouting \
+  osm2pgrouting \
      -f workshopSE.osm \
      --dbname workshop \
      -U foo -W bar
@@ -174,7 +174,7 @@ User CPU time: -> 12.0875 seconds
 2. Output of the process
 
 ```
-Execution starts at: Sun Mar 20 11:59:07 2016
+Execution starts at: Thu Nov  3 11:25:27 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
@@ -198,10 +198,11 @@ connection success
 Opening configuration file: /usr/share/osm2pgrouting/mapconfig.xml
     Parsing configuration
 
-Opening data file: workshopSE.osm
+Opening data file: workshopSE.osm total lines 2136528
     Parsing data
 
-Spliting ways
+[**********************************************|    ] (93%) Total Processed: 2008310    Finish Parsing data
+
 
 Creating tables...
  Exists: 'ways_vertices_pgr': OK
@@ -209,25 +210,38 @@ Creating tables...
  Exists: 'relations_ways': OK
  Exists: 'osm_nodes': OK
  Exists: 'osm_relations': OK
- Exists: 'osm_way_tags': OK
  Exists: 'osm_way_types': OK
  Exists: 'osm_way_classes': OK
 Adding auxiliary tables to database...
-    Processing 4 way types:  Inserted 0 way types
-    Processing way's classes:  Inserted 0 way's classes
-    Processing way's relations:  Inserted: 5026way's relations
-    Processing way's tags:  Inserted 19271 way's tags
-    Processing 22826 ways:
-Vertices inserted 16880    Ways inserted: 22826
-Creating topology...
+
+Export Types ...
+    Processing 4 way types:      Inserted: 0 in osm_way_types
+
+Export Classes ...
+    Processing way's classes:    Inserted: 0 in osm_way_classes
+
+Export Relations ...
+    Processing 1 relations:     Inserted: 1 in osm_relations
+
+Export RelationsWays ...
+    Processing way's relations:          Inserted: 2 in relations_ways
+
+Export Ways ...
+    Processing 96407 ways:
+[*************************************************| ] (99%)    Ways Processed: 96407        Split Ways generated: 27603 Vertices inserted  Inserted 27564 split ways
+Creating Foreign Keys ...
+Foreign keys for osm_way_classes table created
+Foreign keys for relations_ways table created
+7foreign keys for ways failed: ERROR:  relation "ways_vertices_pgr" does not exist
+
 #########################
-size of streets: 10996
-size of splitted ways : 22826
-Execution started at: Sun Mar 20 11:59:07 2016
-Execution ended at:   Sun Mar 20 11:59:13 2016
-Elapsed time: 6.6 Seconds.
-User CPU time: -> 3.12618 seconds
+size of streets: 96407
+Execution started at: Thu Nov  3 11:25:27 2016
+Execution ended at:   Thu Nov  3 11:25:40 2016
+Elapsed time: 12.988 Seconds.
+User CPU time: -> 10.0769 seconds
 #########################
+
 ```
 
 ### Using the clean flag
