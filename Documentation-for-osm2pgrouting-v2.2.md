@@ -91,7 +91,7 @@ Database options:
 3. Output of the process
 
 ```
-Execution starts at: Thu Nov  3 11:15:56 2016
+Execution starts at: Thu Nov  3 11:30:15 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
@@ -122,20 +122,20 @@ Opening data file: workshopNE.osm total lines 2601890
 
 
 Creating tables...
- Exists: 'ways_vertices_pgr': OK
- Exists: 'ways': OK
- Exists: 'relations_ways': OK
- Exists: 'osm_nodes': OK
- Exists: 'osm_relations': OK
- Exists: 'osm_way_types': OK
- Exists: 'osm_way_classes': OK
+Creating 'ways_vertices_pgr': OK
+   Adding Geometry: Creating 'ways': OK
+   Adding Geometry: Creating 'relations_ways': OK
+Creating 'osm_nodes': OK
+   Adding Geometry: Creating 'osm_relations': OK
+Creating 'osm_way_types': OK
+Creating 'osm_way_classes': OK
 Adding auxiliary tables to database...
 
 Export Types ...
-    Processing 4 way types:      Inserted: 0 in osm_way_types
+    Processing 4 way types:      Inserted: 4 in osm_way_types
 
 Export Classes ...
-    Processing way's classes:    Inserted: 0 in osm_way_classes
+    Processing way's classes:    Inserted: 36 in osm_way_classes
 
 Export Relations ...
     Processing 0 relations:     Inserted: 0 in osm_relations
@@ -145,18 +145,17 @@ Export RelationsWays ...
 
 Export Ways ...
     Processing 110706 ways:
-[*************************************************| ] (99%)    Ways Processed: 110706       Split Ways generated: 26435 Vertices inserted  Inserted 0 split ways
+[*************************************************| ] (99%)    Ways Processed: 110706       Split Ways generated: 26435 Vertices inserted 18885 Inserted 26435 split ways
 Creating Foreign Keys ...
 Foreign keys for osm_way_classes table created
 Foreign keys for relations_ways table created
-7foreign keys for ways failed: ERROR:  relation "ways_vertices_pgr" does not exist
-
+Foreign keys for Ways table created
 #########################
 size of streets: 110706
-Execution started at: Thu Nov  3 11:15:56 2016
-Execution ended at:   Thu Nov  3 11:16:10 2016
-Elapsed time: 13.909 Seconds.
-User CPU time: -> 12.0875 seconds
+Execution started at: Thu Nov  3 11:30:15 2016
+Execution ended at:   Thu Nov  3 11:30:31 2016
+Elapsed time: 16.606 Seconds.
+User CPU time: -> 12.0584 seconds
 #########################
 ```
 
@@ -174,7 +173,7 @@ User CPU time: -> 12.0875 seconds
 2. Output of the process
 
 ```
-Execution starts at: Thu Nov  3 11:25:27 2016
+Execution starts at: Thu Nov  3 11:32:06 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
@@ -228,20 +227,18 @@ Export RelationsWays ...
 
 Export Ways ...
     Processing 96407 ways:
-[*************************************************| ] (99%)    Ways Processed: 96407        Split Ways generated: 27603 Vertices inserted  Inserted 27564 split ways
+[*************************************************| ] (99%)    Ways Processed: 96407        Split Ways generated: 27603 Vertices inserted 20735 Inserted 27564 split ways
 Creating Foreign Keys ...
 Foreign keys for osm_way_classes table created
 Foreign keys for relations_ways table created
-7foreign keys for ways failed: ERROR:  relation "ways_vertices_pgr" does not exist
-
+Foreign keys for Ways table created
 #########################
 size of streets: 96407
-Execution started at: Thu Nov  3 11:25:27 2016
-Execution ended at:   Thu Nov  3 11:25:40 2016
-Elapsed time: 12.988 Seconds.
-User CPU time: -> 10.0769 seconds
+Execution started at: Thu Nov  3 11:32:06 2016
+Execution ended at:   Thu Nov  3 11:32:22 2016
+Elapsed time: 16.108 Seconds.
+User CPU time: -> 10.3232 seconds
 #########################
-
 ```
 
 ### Using the clean flag
