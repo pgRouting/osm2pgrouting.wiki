@@ -165,7 +165,8 @@ Execution started at: Fri Nov  4 09:20:46 2016
 Execution ended at:   Fri Nov  4 09:21:03 2016
 Elapsed time: 17.002 Seconds.
 User CPU time: -> 12.2657 seconds
-#########################```
+#########################
+```
 
 ### To a database that already contains data
 
