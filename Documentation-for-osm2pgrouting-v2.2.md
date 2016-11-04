@@ -20,6 +20,7 @@ Index of this page:
 * progress bar
 * Foreign keys to tables
 * No use of pointers
+* table `osm_ways_tags` that had as columns `class_id, way_id` is not included anymore due to the fact that the `ways` table has the column `class_id` so the table `osm_ways_tags` is redundant.
 
 ## Caution
 
@@ -85,14 +86,13 @@ Database options:
 
   ```
   createdb workshop
-  psql workshop
-  # CREATE EXTENSION postGIS;
+  psql -c "CREATE EXTENSION postgis" --dbname workshop
   ```
 
 2. Process an osm file (NE)
 
   ```
-  $ osm2pgrouting \
+  osm2pgrouting \
      -f workshopNE.osm \
      --dbname workshop \
      -U foo -W bar
@@ -101,34 +101,33 @@ Database options:
 3. Output of the process
 
 ```
-Execution starts at: Thu Nov  3 11:30:15 2016
+Execution starts at: Fri Nov  4 09:20:46 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
 ***************************************************
 Filename = workshopNE.osm
-Configuration file = /usr/share/osm2pgrouting/mapconfig.xml
+Configuration file = /usr/share/osm2pgrouting/mapconfig.xml                                                                                                                                                                      
 host = localhost
 port = 5432
 dbname = workshop
 username = foo
 password = bar
-schema= 
-prefix = 
-suffix = 
+schema=        
+prefix =
+suffix =       
 Don't drop tables
 Don't add nodes
-***************************************************
-Connecting to the database
+***************************************************                                                                                                                                                                              
+Connecting to the database                                                                                                                                                                                                       
 host=localhost user=foo dbname=workshop port=5432 password=bar
 connection success
 Opening configuration file: /usr/share/osm2pgrouting/mapconfig.xml
     Parsing configuration
 
-Opening data file: workshopNE.osm total lines 2601890
-    Parsing data
+    Parsing data (progress line per 100000 elements)
 
-[***********************************************|   ] (94%) Total Processed: 2471710    Finish Parsing data
+[**************************************|            ] (76%) Total osm elements parsed: 2476000    Finish Parsing data
 
 
 Creating tables...
@@ -162,12 +161,11 @@ Foreign keys for relations_ways table created
 Foreign keys for Ways table created
 #########################
 size of streets: 110706
-Execution started at: Thu Nov  3 11:30:15 2016
-Execution ended at:   Thu Nov  3 11:30:31 2016
-Elapsed time: 16.606 Seconds.
-User CPU time: -> 12.0584 seconds
-#########################
-```
+Execution started at: Fri Nov  4 09:20:46 2016
+Execution ended at:   Fri Nov  4 09:21:03 2016
+Elapsed time: 17.002 Seconds.
+User CPU time: -> 12.2657 seconds
+#########################```
 
 ### To a database that already contains data
 
@@ -183,7 +181,7 @@ User CPU time: -> 12.0584 seconds
 2. Output of the process
 
 ```
-Execution starts at: Thu Nov  3 11:32:06 2016
+Execution starts at: Fri Nov  4 09:24:07 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
@@ -207,10 +205,9 @@ connection success
 Opening configuration file: /usr/share/osm2pgrouting/mapconfig.xml
     Parsing configuration
 
-Opening data file: workshopSE.osm total lines 2136528
-    Parsing data
+    Parsing data (progress line per 100000 elements)
 
-[**********************************************|    ] (93%) Total Processed: 2008310    Finish Parsing data
+[**************|                                    ] (28%) Total osm elements parsed: 2029000    Finish Parsing data
 
 
 Creating tables...
@@ -244,10 +241,10 @@ Foreign keys for relations_ways table created
 Foreign keys for Ways table created
 #########################
 size of streets: 96407
-Execution started at: Thu Nov  3 11:32:06 2016
-Execution ended at:   Thu Nov  3 11:32:22 2016
-Elapsed time: 16.108 Seconds.
-User CPU time: -> 10.3232 seconds
+Execution started at: Fri Nov  4 09:24:07 2016
+Execution ended at:   Fri Nov  4 09:24:24 2016
+Elapsed time: 16.823 Seconds.
+User CPU time: -> 10.5931 seconds
 #########################
 ```
 
@@ -265,7 +262,7 @@ osm2pgrouting \
 2. Output of the process
 
 ```
-Execution starts at: Thu Nov  3 11:39:02 2016
+Execution starts at: Fri Nov  4 09:26:21 2016
 
 ***************************************************
            COMMAND LINE CONFIGURATION             *
@@ -289,10 +286,9 @@ connection success
 Opening configuration file: /usr/share/osm2pgrouting/mapconfig.xml
     Parsing configuration
 
-Opening data file: workshopSmall.osm total lines 319513
-    Parsing data
+    Parsing data (progress line per 100000 elements)
 
-[***********************************************|   ] (94%) Total Processed: 303525    Finish Parsing data
+[**|                                                ] (4%) Total osm elements parsed: 304000    Finish Parsing data
 
 
 Dropping tables...
@@ -328,10 +324,10 @@ Foreign keys for relations_ways table created
 Foreign keys for Ways table created
 #########################
 size of streets: 14354
-Execution started at: Thu Nov  3 11:39:02 2016
-Execution ended at:   Thu Nov  3 11:39:05 2016
-Elapsed time: 2.977 Seconds.
-User CPU time: -> 1.56543 seconds
+Execution started at: Fri Nov  4 09:26:21 2016
+Execution ended at:   Fri Nov  4 09:26:24 2016
+Elapsed time: 2.897 Seconds.
+User CPU time: -> 1.54912 seconds
 #########################
 ```
 
