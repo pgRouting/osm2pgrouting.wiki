@@ -28,6 +28,17 @@ Index of this page:
 * Undefined behaviour when: The tables already exist but not all the columns that are needed
   * Use `--clean` to drop old tables (only drops old routing tables)
 
+### Tip
+
+For large files you can remove some attributes, the file size will be reduced 
+In the following example:
+The original file size is approximately 7.7gig, resulting a ~3.6gig file.
+osm2pgrouting then ran far quicker (~45minutes vs 3+ hours and not complete)
+```
+sed -r "s/version=\"[0-9]+\" timestamp=\"[^\"]+\" changeset=\"[0-9]+\" uid=\"[0-9]+\" user=\"[^\"]+\"//g" australia-latest.osm -i.org
+```
+
+
 ##Requirements
 
 * Have a Postgis database
