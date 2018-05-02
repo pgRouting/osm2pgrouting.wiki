@@ -2,8 +2,8 @@
 
 ### pgRouting Project
 
-* [Website](http://pgrouting.org)
-* [Workshop](http://workshop.pgrouting.org)
+* [Website](https://pgrouting.org)
+* [Workshop](https://workshop.pgrouting.org)
 
 ### Quick Links
 
