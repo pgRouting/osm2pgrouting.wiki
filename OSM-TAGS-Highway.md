@@ -5,7 +5,7 @@ Can be seen in more detail here:
 http://wiki.openstreetmap.org/wiki/Map_Features#Highway
 
 Possible values: (all in lower case)
-###Roads
+### Roads
 
 * [motorway](http://wiki.openstreetmap.org/wiki/Tag:highway%3Dmotorway) A restricted access major divided highway, normally with 2 or more running lanes plus emergency hard shoulder. Equivalent to the Freeway, Autobahn, etc..
 * [trunk](http://wiki.openstreetmap.org/wiki/Tag:highway%3Dtrunk) The most important roads in a country's system that aren't motorways. (Need not necessarily be a divided highway.)
@@ -29,7 +29,7 @@ Possible values: (all in lower case)
 
 ***
 
-###Route
+### Route
 * [ferry](http://wiki.openstreetmap.org/wiki/Tag:route%3Dferry)The route a ferry takes from terminal to terminal Please make sure to add at least one node per tile (zoom level 12), better at least one every few km, so offline editors catch it with bbox requests.
 
 
